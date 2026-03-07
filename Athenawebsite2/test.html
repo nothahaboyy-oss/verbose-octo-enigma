@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Athena Coding Club – Neon Purple 3D</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg1:#05000a;
+  --bg2:#12001f;
+  --neon1:#b84dff;
+  --neon2:#ff3bd4;
+  --glass:rgba(255,255,255,.08);
+}
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+body{
+  background:radial-gradient(circle at top left,var(--bg2),var(--bg1));
+  color:white;
+  overflow-x:hidden;
+}
+
+/* ===== BACKGROUND ===== */
+.mesh{
+  position:fixed;
+  inset:0;
+  background:
+    radial-gradient(circle at 20% 30%, rgba(184,77,255,.35), transparent 40%),
+    radial-gradient(circle at 80% 70%, rgba(255,59,212,.25), transparent 45%);
+  filter:blur(70px);
+  z-index:-2;
+}
+/* Hero хэсгийг 3D харах боломжтой болгох */
+header {
+  height: -0px;
+  display: flex;
+  align-items: center;
+  padding: 0 8%;
+  perspective: 1000px; /* 3D гүн өгнө */
+}
+
+.hero {
+  transform-style: preserve-3d;
+  transition: transform 0.2s ease-out; /* Хулгана дагах хөдөлгөөнийг зөөллөнө */
+  animation: floatingHero 4s ease-in-out infinite; /* Хөвөх хөдөлгөөнийг эхлүүлнэ */
+}
+
+/* Хөвөх (Floating) анимаци */
+@keyframes floatingHero {
+  0%, 100% { transform: translateY(0px) rotateX(0deg); }
+  50% { transform: translateY(-20px) rotateX(2deg); }
+}
+
+.hero h1 {
+  font-size: 82px; /* Бага зэрэг томрууллаа */
+  font-weight: 800;
+  background: linear-gradient(90deg, var(--neon1), var(--neon2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  transform: translateZ(60px); /* Текстээ урагш нь 3D-ээр гаргаж ирнэ */
+  text-shadow: 0 0 30px rgba(184, 77, 255, 0.5);
+}
+
+.hero p {
+  font-size: 22px;
+  opacity: .85;
+  margin: 30px 0 50px;
+  transform: translateZ(40px); /* Бага зэрэг урагшаа */
+}
+
+.btn {
+  padding: 18px 50px;
+  border-radius: 60px;
+  border: none;
+  background: linear-gradient(90deg, var(--neon1), var(--neon2));
+  color: white;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 18px;
+  box-shadow: 0 0 45px rgba(184, 77, 255, 0.8);
+  transform: translateZ(100px); /* Товчлуурыг хамгийн урд нь гаргана */
+  transition: 0.3s;
+}
+
+.btn:hover {
+  transform: translateZ(100px) scale(1.1); /* Hover хийхэд урагшаа тодорно */
+  box-shadow: 0 0 60px rgba(255, 59, 212, 1);
+}
+
+/* ===== NAVBAR ===== */
+/* Эхлээд хаалттай байх үеийн Island */
+/* ===== DYNAMIC ISLAND NAVBAR ===== */
+.nav-wrapper{
+  position:fixed;
+  top:20px;
+  left:50%;
+  transform:translateX(-50%);
+  z-index:9999;
+  padding:20px; /* cursor барих area */
+}
+
+.top-nav{
+  width:120px;
+  height:36px;
+  background:#000;
+  border-radius:50px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  transition:all .6s cubic-bezier(.19,1,.22,1);
+}
+/* DOT (хаалттай үед) */
+.island-dot{
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:var(--neon1);
+  box-shadow:0 0 12px var(--neon1);
+}
+
+/* content эхэндээ нууц */
+.logo,
+.nav-links{
+  opacity:0;
+  transform:scale(.85);
+  pointer-events:none;
+  transition:.4s ease;
+}
+
+.nav-wrapper:hover .logo,
+.nav-wrapper:hover .nav-links{
+  opacity:1;
+  transform:scale(1);
+  pointer-events:auto;
+}
+
+/* HOVER → ISLAND НЭЭГДЭНЭ */
+.nav-wrapper:hover .top-nav{
+  width:90vw;
+  max-width:1100px;
+  height:78px;
+  padding:0 42px;
+  background:rgba(10,5,20,.75);
+  backdrop-filter:blur(25px);
+  border-radius:26px;
+  justify-content:space-between;
+}
+
+
+.nav-wrapper:hover .island-dot{
+  opacity:0;
+}
+
+
+
+/* Логог тааруулах CSS */
+.hero-logo-container {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 100px;
+  perspective: 1000px;
+}
+
+.floating-logo {
+  width: 150px; /* Хэмжээг нь жижиг болгосон */
+  height: auto;
+  filter: drop-shadow(0 0 20px var(--neon1)); /* Зургийг тойрсон неон туяа */
+  animation: floatAnim 3s ease-in-out infinite; /* Хөвөх хөдөлгөөн */
+  transform-style: preserve-3d;
+}
+
+/* Хөвөх анимаци */
+@keyframes floatAnim {
+  0%, 100% {
+    transform: translateY(0) rotateY(0deg);
+  }
+  50% {
+    transform: translateY(-15px) rotateY(10deg); /* Бага зэрэг дээшээ болон хажуу тийш эргэнэ */
+  }
+}
+.top-nav:hover .nav-links a{
+  opacity:1;
+}
+
+.nav-links a{
+  transition:.3s;
+}
+
+/* ===== HERO FLOATING LOGO FIX ===== */
+.hero{
+  position:relative;          /* ⭐ хамгийн чухал */
+}
+
+.hero-logo-container{
+  position:absolute;
+  top:20px;                   /* ⭐ дээш/доош эндээс budgeruulna */
+  left:120%;                  /* ⭐ баруун тийш ойртуулна */
+  z-index:1;
+}
+
+.floating-logo{
+  width:350px;                /* ⭐ хэмжээ */
+  opacity:.9;
+  border-radius:24px;
+
+  filter:blur(.4px);
+  box-shadow:
+    0 0 45px rgba(184,77,255,.8),
+    0 0 90px rgba(255,59,212,.6);
+
+  animation:floatSlow 6s ease-in-out infinite;
+}
+
+/* ===== FLOAT ANIMATION ===== */
+@keyframes floatSlow{
+  0%,100%{
+    transform:translateY(0);
+  }
+  50%{
+    transform:translateY(-18px);
+  }
+}
+
+/* Hero хэсгийг бүхэлд нь хулгана дагадаг болгох */
+.hero {
+  transform-style: preserve-3d;
+  transition: transform 0.1s ease-out;
+}
+.logo{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:6px 14px;
+  border-radius:40px;
+
+  background:linear-gradient(
+    90deg,
+    rgba(184,77,255,.12),
+    transparent
+  );
+}
+
+.logo-icon{
+  width:46px;
+  height:46px;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+
+  background:radial-gradient(circle at top left,
+    #ff6bff,
+    #b84dff 60%,
+    #6a1bb9
+  );
+
+  box-shadow:
+    0 0 18px rgba(184,77,255,.8),
+    0 0 45px rgba(255,59,212,.6),
+    inset 0 0 18px rgba(255,255,255,.35);
+
+  filter:blur(.2px);          /* ⭐ ирмэг зөөлрүүлнэ */
+}
+
+.logo-text{
+  font-size:24px;
+  letter-spacing:1px;
+  background:linear-gradient(90deg,#ff7bff,#b84dff);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+   left: 100px;
+  text-shadow:
+    0 0 12px rgba(184,77,255,.6),
+    0 0 28px rgba(255,59,212,.4);
+}
+
+
+.nav-links{display:flex;gap:36px}
+.nav-links a{
+  color:white;text-decoration:none;opacity:.85;position:relative
+}
+.nav-links a::after{
+  content:"";position:absolute;left:0;bottom:-8px;
+  width:0;height:2px;
+  background:linear-gradient(90deg,var(--neon1),var(--neon2));
+  transition:.3s
+}
+.nav-links a:hover::after{width:100%}
+
+/* ===== HERO ===== */
+header{
+  height:100vh;
+  display:flex;
+  align-items:center;
+  padding:0 8%;
+}
+.hero h1{
+  font-size:72px;
+  font-weight:800;
+  background:linear-gradient(90deg,var(--neon1),var(--neon2));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+.hero p{font-size:20px;opacity:.85;margin:30px 0 50px}
+.btn{
+  padding:16px 44px;border-radius:60px;border:none;
+  background:linear-gradient(90deg,var(--neon1),var(--neon2));
+  color:white;cursor:pointer;
+  box-shadow:0 0 45px rgba(184,77,255,1);
+}
+
+/* ===== SECTIONS ===== */
+section{padding:140px 8%}
+h2{
+  font-size:48px;margin-bottom:60px;
+  background:linear-gradient(90deg,var(--neon1),var(--neon2));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+/* ===== ABOUT ===== */
+.about-wrap{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:80px;align-items:center;perspective:1200px
+}
+.about-card{
+  background:var(--glass);backdrop-filter:blur(22px);
+  border-radius:32px;padding:60px 50px;
+  transform-style:preserve-3d;transition:.4s;
+  box-shadow:0 0 45px rgba(184,77,255,.6);
+}
+.about-card:hover{
+  transform:rotateY(18deg) rotateX(10deg) scale(1.06);
+}
+.about-card h3{font-size:32px;margin-bottom:20px;transform:translateZ(50px)}
+.about-card p{opacity:.85;line-height:1.7;transform:translateZ(30px)}
+.about-text p{font-size:18px;opacity:.8;line-height:1.9}
+
+/* ===== STUDENTS ===== */
+.students{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:40px;perspective:1200px
+}
+.student{
+  height:320px;background:var(--glass);
+  backdrop-filter:blur(20px);
+  border-radius:30px;padding:30px;
+  transform-style:preserve-3d;transition:.4s;
+}
+.student:hover{
+  transform:rotateY(18deg) rotateX(10deg) scale(1.08);
+  box-shadow:0 0 60px rgba(255,59,212,1);
+}
+.avatar{
+  width:80px;height:80px;border-radius:50%;
+  background:linear-gradient(135deg,var(--neon1),var(--neon2));
+  box-shadow:0 0 30px rgba(184,77,255,1);
+  margin-bottom:auto;transform:translateZ(40px);
+}
+
+/* ===== WHAT WE TEACH ===== */
+.tech-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:40px;
+  perspective:1200px;
+}
+.tech{
+  height:200px;
+  background:var(--glass);
+  backdrop-filter:blur(20px);
+  border-radius:28px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:14px;
+  transform-style:preserve-3d;
+  transition:.4s;
+  box-shadow:0 0 30px rgba(184,77,255,.3);
+}
+.tech:hover{
+  transform:rotateY(18deg) rotateX(10deg) scale(1.1);
+  box-shadow:0 0 60px rgba(255,59,212,1);
+}
+.tech-icon{
+  width:64px;height:64px;
+  border-radius:18px;
+  display:grid;place-items:center;
+  font-size:22px;font-weight:700;
+  background:linear-gradient(135deg,var(--neon1),var(--neon2));
+  box-shadow:0 0 25px rgba(184,77,255,1);
+  transform:translateZ(40px);
+}
+.tech span{
+  font-size:18px;
+  transform:translateZ(30px);
+}
+
+/* ===== CURSOR ===== */
+.cursor{
+  position:fixed;width:240px;height:240px;
+  background:radial-gradient(circle,var(--neon2),transparent 60%);
+  filter:blur(70px);opacity:.4;
+  pointer-events:none;
+  transform:translate(-50%,-50%);
+}
+.leaderboard-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));
+  gap:40px;
+}
+
+.lb-card{
+  height:280px;              /* ⭐ БҮГД ИЖИЛ ӨНДӨР */
+  background:var(--glass);
+  backdrop-filter:blur(22px);
+  border-radius:32px;
+  padding:36px;
+  text-align:center;
+
+  display:flex;
+  flex-direction:column;
+  justify-content:center;    /* ⭐ дотроо тэгш */
+  align-items:center;
+
+  box-shadow:0 0 50px rgba(184,77,255,.5);
+  transition:.4s;
+}
+
+.lb-card:hover{
+  transform:translateY(-10px) scale(1.05);
+  box-shadow:0 0 80px rgba(255,59,212,1);
+}
+
+/* TEXT */
+.lb-card span{
+  font-size:42px;
+  font-weight:800;
+  margin-bottom:12px;
+  background:linear-gradient(90deg,var(--neon1),var(--neon2));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+.lb-card h3{
+  font-size:20px;
+  margin-bottom:6px;
+}
+
+.lb-card p{
+  opacity:.75;
+  font-size:15px;
+}
+
+/* ===== LEADERBOARD ===== */
+.leaderboard{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:40px;
+  perspective:1200px;
+}
+
+.rank-card{
+  background:var(--glass);
+  backdrop-filter:blur(20px);
+  border-radius:28px;
+  padding:40px 30px;
+  text-align:center;
+  transform-style:preserve-3d;
+  transition:.4s;
+  box-shadow:0 0 35px rgba(184,77,255,.4);
+}
+
+.rank-card:hover{
+  transform:rotateY(18deg) rotateX(10deg) scale(1.08);
+  box-shadow:0 0 70px rgba(255,59,212,1);
+}
+
+.rank{
+  font-size:42px;
+  font-weight:800;
+  display:block;
+  margin-bottom:10px;
+  transform:translateZ(40px);
+  background:linear-gradient(90deg,var(--neon1),var(--neon2));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+.rank-card h3{
+  font-size:22px;
+  margin-bottom:8px;
+  transform:translateZ(30px);
+}
+
+.rank-card p{
+  opacity:.8;
+  transform:translateZ(20px);
+}
+
+/* ===== TOP 3 SPECIAL ===== */
+.gold{
+  background:linear-gradient(135deg,
+    rgba(255,215,0,.35),
+    rgba(255,180,0,.15)
+  );
+  box-shadow:
+    0 0 80px rgba(255,215,0,.9),
+    inset 0 0 40px rgba(255,255,255,.2);
+  animation:goldFloat 4s ease-in-out infinite;
+}
+
+.silver{
+  background:linear-gradient(135deg,
+    rgba(220,220,220,.35),
+    rgba(160,160,160,.15)
+  );
+  box-shadow:
+    0 0 70px rgba(220,220,220,.9),
+    inset 0 0 35px rgba(255,255,255,.2);
+  animation:silverFloat 4.5s ease-in-out infinite;
+}
+
+.bronze{
+  background:linear-gradient(135deg,
+    rgba(205,127,50,.4),
+    rgba(160,82,45,.2)
+  );
+  box-shadow:
+    0 0 65px rgba(205,127,50,.9),
+    inset 0 0 30px rgba(255,255,255,.2);
+  animation:bronzeFloat 5s ease-in-out infinite;
+}
+/* ===== LOGIN MODAL ===== */
+.login-modal{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.7);
+  backdrop-filter:blur(10px);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  opacity:0;
+  visibility:hidden;
+  transition:.4s;
+  z-index:99999;
+}
+
+.login-modal.active{
+  opacity:1;
+  visibility:visible;
+}
+
+.login-box{
+  width:380px;
+  padding:50px 40px;
+  border-radius:30px;
+  background:rgba(40,10,80,.35);
+  backdrop-filter:blur(25px);
+  box-shadow:
+    0 0 40px rgba(184,77,255,.6),
+    0 0 80px rgba(255,59,212,.4);
+  text-align:center;
+  position:relative;
+  animation:fadeIn .5s ease;
+}
+
+@keyframes fadeIn{
+  from{transform:translateY(30px);opacity:0}
+  to{transform:translateY(0);opacity:1}
+}
+
+.login-box h2{
+  font-size:32px;
+  margin-bottom:30px;
+  background:linear-gradient(90deg,var(--neon1),var(--neon2));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+.login-box input{
+  width:100%;
+  padding:14px 20px;
+  margin:12px 0;
+  border-radius:40px;
+  border:none;
+  outline:none;
+  background:rgba(255,255,255,.08);
+  color:white;
+  font-size:14px;
+}
+
+.login-btn{
+  width:100%;
+  padding:14px;
+  margin-top:20px;
+  border:none;
+  border-radius:40px;
+  background:linear-gradient(90deg,var(--neon1),var(--neon2));
+  color:white;
+  font-weight:600;
+  cursor:pointer;
+  box-shadow:0 0 25px rgba(184,77,255,.8);
+  transition:.3s;
+}
+
+.login-btn:hover{
+  transform:scale(1.05);
+  box-shadow:0 0 40px rgba(255,59,212,1);
+}
+
+.socials{
+  margin-top:25px;
+  display:flex;
+  justify-content:center;
+  gap:20px;
+}
+
+.socials span{
+  width:36px;
+  height:36px;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  background:rgba(255,255,255,.1);
+  cursor:pointer;
+  transition:.3s;
+}
+
+.socials span:hover{
+  background:linear-gradient(90deg,var(--neon1),var(--neon2));
+}
+
+.close-btn{
+  position:absolute;
+  top:15px;
+  right:20px;
+  font-size:24px;
+  cursor:pointer;
+  opacity:.7;
+}
+
+/* ===== LOGIN ICON ===== */
+.login-icon{
+  width:42px;
+  height:42px;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  font-size:18px;
+  cursor:pointer;
+
+  background:rgba(255,255,255,.08);
+  box-shadow:0 0 20px rgba(184,77,255,.5);
+
+  transition:.4s;
+}
+
+.login-icon:hover{
+  background:linear-gradient(135deg,var(--neon1),var(--neon2));
+  box-shadow:0 0 40px rgba(255,59,212,1);
+  transform:scale(1.1);
+}
+.close-btn:hover{opacity:1}
+/* ===== FLOAT ANIMATIONS ===== */
+@keyframes goldFloat{
+  0%{transform:translateY(0) rotateX(0) rotateY(0)}
+  50%{transform:translateY(-18px) rotateX(12deg) rotateY(-12deg)}
+  100%{transform:translateY(0) rotateX(0) rotateY(0)}
+}
+
+@keyframes silverFloat{
+  0%{transform:translateY(0) rotateX(0) rotateY(0)}
+  50%{transform:translateY(-14px) rotateX(-10deg) rotateY(10deg)}
+  100%{transform:translateY(0)}
+}
+
+@keyframes bronzeFloat{
+  0%{transform:translateY(0) rotateX(0)}
+  50%{transform:translateY(-10px) rotateX(8deg)}
+  100%{transform:translateY(0)}
+}
+
+/* ===== SPARKLE GLOW ===== */
+.gold::before,
+.silver::before,
+.bronze::before{
+  content:"";
+  position:absolute;
+  inset:-20px;
+  background:radial-gradient(circle,
+    rgba(255,255,255,.35),
+    transparent 60%
+  );
+  filter:blur(25px);
+  opacity:.6;
+  z-index:-1;
+}
+/*payment*/
+.container {
+      max-width: 1200px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 3.5rem;
+      margin-bottom: 20px;
+      background: linear-gradient(90deg, #ff00ff, #a020f0, #ff69b4);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 20px #ff00ff80;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 30px;
+      margin-top: 50px;
+    }
+
+    .card {
+      background: rgba(40, 10, 80, 0.35);
+      border: 2px solid #ff00ff40;
+      border-radius: 24px;
+      padding: 40px 30px;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 
+        0 8px 32px rgba(0,0,0,0.5),
+        0 0 30px #ff00ff60,
+        0 0 60px #a020f080,
+        inset 0 0 20px #ff69b430;
+      transition: all 0.4s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle at 30% 20%, #ff00ff22, transparent 40%);
+      opacity: 0;
+      transition: opacity 0.6s;
+      pointer-events: none;
+    }
+
+    .card:hover::before {
+      opacity: 1;
+    }
+
+    .card:hover {
+      transform: translateY(-15px) scale(1.03);
+      box-shadow: 
+        0 20px 60px rgba(0,0,0,0.7),
+        0 0 60px #ff00ffcc,
+        0 0 120px #a020f0cc,
+        inset 0 0 30px #ff69b480;
+      border-color: #ff00ff;
+    }
+
+    .plan-name {
+      font-size: 2.2rem;
+      margin-bottom: 10px;
+      color: #ff69b4;
+      text-shadow: 0 0 15px #ff69b4aa;
+    }
+
+    .price {
+      font-size: 3.8rem;
+      font-weight: bold;
+      margin: 20px 0;
+      background: linear-gradient(90deg, #ff00ff, #ff69b4);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .period {
+      font-size: 1.2rem;
+      color: #d0a0ff;
+    }
+
+    .features {
+      list-style: none;
+      margin: 30px 0;
+      text-align: left;
+    }
+
+    .features li {
+      margin: 14px 0;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .checkmark {
+      color: #ff00ff;
+      font-size: 1.4rem;
+      text-shadow: 0 0 10px #ff00ffaa;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 16px 40px;
+      font-size: 1.2rem;
+      font-weight: bold;
+      background: linear-gradient(90deg, #ff00ff, #a020f0, #ff69b4);
+      color: white;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 0 25px #ff00ffaa;
+      transition: all 0.4s;
+      margin-top: 20px;
+    }
+
+    .btn:hover {
+      transform: scale(1.08);
+      box-shadow: 0 0 50px #ff00ffdd, 0 0 80px #a020f0cc;
+    }
+
+    .popular {
+      border: 3px solid #ff00ff;
+      background: rgba(60, 20, 100, 0.45);
+      transform: scale(1.08);
+      z-index: 10;
+    }
+
+    .popular .plan-name {
+      color: #ff00ff;
+    }
+
+    @media (max-width: 768px) {
+      h1 { font-size: 2.8rem; }
+      .card { padding: 30px 20px; }
+      .price { font-size: 3rem; }
+    }
+    /* ===== CONTACT SECTION ===== */
+
+#contact {
+  padding: 100px 10%;
+  background: linear-gradient(135deg, #0f001a, #1a0033);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.contact-container {
+  width: 100%;
+  max-width: 600px;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(20px);
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 0 40px rgba(184, 77, 255, 0.3);
+  border: 1px solid rgba(255,255,255,0.1);
+  animation: fadeIn 1s ease;
+}
+
+.contact-container h2 {
+  text-align: center;
+  margin-bottom: 25px;
+  font-size: 28px;
+  color: #fff;
+  background: linear-gradient(90deg,#b84dff,#ff3bd4);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.contact-container input,
+.contact-container textarea {
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 18px;
+  border-radius: 12px;
+  border: none;
+  outline: none;
+  background: rgba(255,255,255,0.08);
+  color: white;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+.contact-container input:focus,
+.contact-container textarea:focus {
+  box-shadow: 0 0 15px #b84dff;
+  background: rgba(255,255,255,0.12);
+}
+
+.contact-container textarea {
+  resize: none;
+  height: 120px;
+}
+
+.contact-container button {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(90deg,#b84dff,#ff3bd4);
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.contact-container button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px #ff3bd4;
+}
+
+/* Animation */
+@keyframes fadeIn {
+  from {opacity: 0; transform: translateY(30px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+.student {
+  text-decoration: none;
+  color: white;
+  display: block;
+  background: rgba(255,255,255,0.05);
+  padding: 20px;
+  border-radius: 15px;
+  transition: 0.3s;
+}
+
+.student:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 10px 30px rgba(184,77,255,0.5);
+}
+</style>
+</head>
+
+<body>
+<div class="mesh"></div>
+<div class="cursor" id="cursor"></div>
+
+<div class="nav-wrapper">
+  <div class="top-nav">
+  <div class="island-dot"></div>
+
+  <div class="logo">
+    <div class="logo-icon">◉</div>
+    <div class="logo-text">ATHENA</div>
+  </div>
+
+  <div class="nav-links">
+    
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#students">Students</a>
+      <a href="#leaderboard">Leaderboard</a>
+      <a href="#teach">Teach</a>
+      <a href="#Payment">Payment</a>
+  </div>
+
+  <div class="login-icon" id="loginToggle">⌾</div>
+</div>
+  </div>
+</div>
+
+<header id="home">
+  <div class="hero">
+    <div class="hero-logo-container">
+       <img src="img/550716a6-30ee-4112-8740-13db07ea2d3b.png" alt="Athena Logo" class="floating-logo">
+    </div>
+
+    <h1>Athena Coding Club</h1>
+    <p>The god of AthenaCodingClub</p>
+    <button class="btn">Join Athena</button>
+  </div>
+</header>
+
+
+<!-- ABOUT -->
+<section id="about">
+  <h2>About Us</h2>
+  <div class="about-wrap">
+    <div class="about-card">
+      <h3>Athena Coding Club</h3>
+      <p>HTML, CSS, JavaScript, UI/UX, creative coding,
+      3D web animation хүртэл заадаг.</p>
+    </div>
+    <div class="about-text">
+      <p>Сэтгэдэг, бүтээдэг, ялгардаг
+      developer, designer, creator-уудыг бэлтгэнэ.</p>
+    </div>
+  </div>
+</section>
+
+<!-- STUDENTS -->
+<section id="students">
+  <h2>Our Students</h2>
+  <div class="students">
+
+    <a href="/Taniltsuulag/taniltsuulgatuvhin.html" class="student">
+      <div class="avatar"></div>
+      <h3>Tuvshin Jargalbat</h3>
+    </a>
+
+    <a href="/Taniltsuulag/regzedmaa.html" class="student">
+      <div class="avatar"></div>
+      <h3>Regzedmaa Eegii</h3>
+    </a>
+
+    <a href="/Taniltsuulag/hanaa.html" class="student">
+      <div class="avatar"></div>
+      <h3>Hantenger</h3>
+    </a>
+    <a href="/Taniltsuulag/bilguuntugs.html" class="student">
+      <div class="avatar"></div>
+      <h3>Bilguuntugs</h3>
+    </a>
+        <a href="/Taniltsuulag/Misheel.html" class="student">
+      <div class="avatar"></div>
+      <h3>Misheel</h3>
+    </a>
+        <a href="/Taniltsuulag/Hangai.html" class="student">
+      <div class="avatar"></div>
+      <h3>Hangai</h3>
+    </a>
+        <a href="/Taniltsuulag/bayraa.html" class="student">
+      <div class="avatar"></div>
+      <h3>Bayraa</h3>
+    </a>
+  </div>
+</section>
+<section id="leaderboard">
+  <h2>🏆 Leaderboard</h2>
+
+  <div class="leaderboard-grid">
+   <div class="lb-card gold">
+  <span>#1</span>
+  <h3>Tuvshin Jargalbat</h3>
+  <p>The noobest DK</p>
+</div>
+
+<div class="lb-card silver">
+  <span>#2</span>
+  <h3>Regzedmaa Eegii</h3>
+  <p>Goodest DK</p>
+</div>
+
+<div class="lb-card bronze">
+  <span>#3</span>
+  <h3>Hantenger</h3>
+  <p>Normal cool DK</p>
+</div>
+
+    <div class="lb-card">
+      <span>#4</span>
+      <h3>Bilguuntugs</h3>
+      <p>Hunter</p>
+    </div>
+
+    <div class="lb-card">
+      <span>#5</span>
+      <h3>Hangai</h3>
+      <p>Hunter</p>
+    </div>
+    <div class="lb-card">
+      <span>#6</span>
+      <h3>Misheel</h3>
+      <p>Hunter</p>
+    </div>
+    <div class="lb-card">
+      <span>#7</span>
+      <h3>bayraa</h3>
+      <p>Hunter</p>
+    </div>
+
+
+    </div>
+  </div>
+</section>
+
+
+
+  </div>
+</section>
+
+
+<!-- WHAT WE TEACH -->
+<section id="teach">
+  <h2>Бид юу заах вэ?</h2>
+  <div class="tech-grid">
+    <div class="tech"><div class="tech-icon">HTML</div><span>HTML</span></div>
+    <div class="tech"><div class="tech-icon">CSS</div><span>CSS</span></div>
+    <div class="tech"><div class="tech-icon">JS</div><span>JavaScript</span></div>
+    <div class="tech"><div class="tech-icon">Py</div><span>Python</span></div>
+    <div class="tech"><div class="tech-icon">C++</div><span>C++</span></div>
+    <div class="tech"><div class="tech-icon">C#</div><span>C#</span></div>
+    <div class="tech"><div class="tech-icon">Fg</div><span>Figma</span></div>
+  </div>
+</section>
+<section id="Payment">
+<div class="container">
+    <h1>AthenaCodingClub</h1>
+
+    <div class="pricing-grid">
+      
+      <div class="card">
+        <div class="plan-name">Anhan Shat</div>
+        <div class="price">600000</div>
+        <div class="period">Anhan shat</div>
+        
+        <ul class="features">
+          <li><span class="checkmark">✔</span>HTML CSS Zaana</li>
+          <li><span class="checkmark">✔</span> Event Bur urigdana</li>
+          <li><span class="checkmark">✔</span>Web ees code kusaad ajiluulj surna</li>
+          <li><span class="checkmark">✔</span> TSB rank</li>
+        </ul>
+        
+        <button class="btn">Сонгох</button>
+      </div>
+
+      <div class="card popular">
+        <div class="plan-name">dund shat</div>
+        <div class="price">200000</div>
+        <div class="period">Undsen angi ruu orno</div>
+        
+        <ul class="features">
+          <li><span class="checkmark">✔</span>Js Figma MySQL Ai tosuluud</li>
+          <li><span class="checkmark">✔</span> Video edit</li>
+          <li><span class="checkmark">✔</span> Rank</li>
+          <li><span class="checkmark">✔</span> Warrior oos deeshleed yvna</li>
+          <li><span class="checkmark">✔</span> Event burd Hundet gishuun boln</li>
+        </ul>
+        
+        <button class="btn">Сонгох</button>
+      </div>
+
+      <div class="card">
+        <div class="plan-name">Ahisan shat</div>
+        <div class="price">50000</div>
+        <div class="period">Yor ni bol pro nuud
+        </div>
+        
+        <ul class="features">
+          <li><span class="checkmark">✔</span> C# python C++ </li>
+          <li><span class="checkmark">✔</span> 4K video edit</li>
+          <li><span class="checkmark">✔</span> AI content buteeh</li>
+          <li><span class="checkmark">✔</span> Angi avch boln</li>
+          <li><span class="checkmark">✔</span> Event zohion baiguulah</li>
+        </ul>
+        
+        <button class="btn">Сонгох</button>
+      </div>
+</section>
+<!-- LOGIN MODAL -->
+<div class="login-modal" id="loginModal">
+  <div class="login-box">
+    <span class="close-btn" id="closeLogin">&times;</span>
+    <h2>Sign In</h2>
+
+    <input type="text" placeholder="User Name">
+    <input type="password" placeholder="Password">
+
+    <button class="login-btn">Submit</button>
+
+    <div class="socials">
+      <span>f</span>
+      <span>in</span>
+      <span>◎</span>
+    </div>
+  </div>
+</div>
+<section id="contact">
+  <div class="contact-container">
+    <h2>Contact Us</h2>
+ <form action="https://formsubmit.co/nothahaboyy@gmail.com" method="POST">
+      <input type="text" name="name" placeholder="Your Name" required>
+      <input type="email" name="email" placeholder="Your Email" required>
+      <textarea name="message" placeholder="Your Message" required></textarea>
+
+      <input type="hidden" name="_captcha" value="false">
+      <button type="submit">Send Message</button>
+    </form>
+  </div>
+</section>
+    
+  </form>
+</section>
+<script>
+const c=document.getElementById('cursor');
+window.addEventListener('mousemove',e=>{
+  c.style.left=e.clientX+'px';
+  c.style.top=e.clientY+'px';
+
+ 
+
+
+// Navbar button scroll to leaderboard
+document.getElementById('leaderboardBtn').addEventListener('click',()=>{
+  document.getElementById('students').scrollIntoView({behavior:'smooth'});
+});
+});
+document.querySelectorAll('.nav-links a').forEach(link=>{
+  link.addEventListener('click',e=>{
+    e.preventDefault();
+    document.querySelector(link.getAttribute('href'))
+      .scrollIntoView({behavior:'smooth'});
+  });
+});
+// Hero 3D Tilt эффект
+const hero = document.querySelector('.hero');
+
+window.addEventListener('mousemove', (e) => {
+  // Дэлгэцийн төвөөс хулгана хаана байгааг тооцоолох
+  let xAxis = (window.innerWidth / 2 - e.clientX) / 25;
+  let yAxis = (window.innerHeight / 2 - e.clientY) / 25;
+  
+  // Хэрэв хулгана хөдөлж байвал Floating анимацийг түр зогсоож болно (эсвэл хамт ажиллуулна)
+  hero.style.transform = `rotateY(${xAxis}deg) rotateX(${yAxis}deg)`;
+});
+
+// Хулгана гарч явахад буцаад хэвийн байдалд орох
+window.addEventListener('mouseleave', () => {
+  hero.style.transform = `rotateY(0deg) rotateX(0deg)`;
+});
+const heroContent = document.querySelector('.hero');
+
+window.addEventListener('mousemove', (e) => {
+  let x = (window.innerWidth / 2 - e.clientX) / 30;
+  let y = (window.innerHeight / 2 - e.clientY) / 30;
+  
+  heroContent.style.transform = `rotateY(${x}deg) rotateX(${y}deg)`;
+});
+document.querySelectorAll('.btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        alert('Төлөвлөгөө сонгогдлоо! Төлбөр хийх хуудас руу шилжинэ...');
+      });
+    });
+const loginToggle = document.getElementById("loginToggle");
+const loginModal = document.getElementById("loginModal");
+
+loginToggle.addEventListener("click", ()=>{
+  loginModal.classList.add("active");
+});
+// Payment section-ийн "Сонгох" дээр дарахад login нээгдэнэ
+document.querySelectorAll("#Payment .btn").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    loginModal.classList.add("active");
+  });
+});
+
+// Хаах
+closeLogin.addEventListener("click",()=>{
+  loginModal.classList.remove("active");
+});
+
+// Гадна background дээр дарвал хаагдана
+loginModal.addEventListener("click",(e)=>{
+  if(e.target===loginModal){
+    loginModal.classList.remove("active");
+  }
+});
+
+loginToggle.addEventListener("click", ()=>{
+  loginModal.classList.add("active");
+});
+</script>
+
+</body>
+</html>

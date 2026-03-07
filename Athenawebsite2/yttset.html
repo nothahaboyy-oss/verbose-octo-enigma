@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>NeonTube Home</title>
+    <style>
+        :root {
+            --bg-color: #080110;
+            --surface: #120322;
+            --neon-pink: #ff00ff;
+            --neon-purple: #9d00ff;
+            --text: #ffffff;
+            --glow: 0 0 10px rgba(255, 0, 255, 0.6);
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* --- Header --- */
+        header {
+            height: 60px;
+            background: var(--surface);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 25px;
+            border-bottom: 2px solid var(--neon-purple);
+            box-shadow: 0 0 15px rgba(157, 0, 255, 0.3);
+            z-index: 10;
+        }
+
+        .logo {
+            font-weight: 900;
+            font-size: 1.4rem;
+            color: var(--neon-pink);
+            text-shadow: var(--glow);
+            letter-spacing: 1px;
+        }
+
+        .search-container {
+            width: 40%;
+            display: flex;
+        }
+
+        .search-bar {
+            width: 100%;
+            background: #000;
+            border: 1px solid var(--neon-purple);
+            padding: 10px 20px;
+            border-radius: 25px;
+            color: white;
+            outline: none;
+        }
+
+        /* --- Main Layout Wrapper --- */
+        .wrapper {
+            display: flex;
+            flex: 1;
+        }
+
+        /* --- Side Navigation --- */
+        nav {
+            width: 240px;
+            background: var(--surface);
+            padding-top: 20px;
+            border-right: 1px solid rgba(157, 0, 255, 0.2);
+        }
+
+        .nav-item {
+            padding: 12px 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: 500;
+        }
+
+        .nav-item:hover, .nav-item.active {
+            background: rgba(255, 0, 255, 0.1);
+            color: var(--neon-pink);
+            border-left: 4px solid var(--neon-pink);
+        }
+
+        /* --- Home Feed Grid --- */
+        .home-feed {
+            flex: 1;
+            padding: 30px;
+            overflow-y: auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .video-card {
+            background: var(--surface);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid transparent;
+        }
+
+        .video-card:hover {
+            transform: translateY(-5px);
+            border: 1px solid var(--neon-pink);
+            box-shadow: 0 10px 20px rgba(255, 0, 255, 0.2);
+        }
+
+        .thumbnail {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background: linear-gradient(45deg, #000, #1a052d);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .thumbnail::after {
+            content: "▶";
+            color: var(--neon-purple);
+            font-size: 2rem;
+            opacity: 0.5;
+        }
+
+        .card-content {
+            padding: 15px;
+        }
+
+        .card-title {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .card-meta {
+            font-size: 0.85rem;
+            color: #aaa;
+        }
+
+        .card-meta span {
+            color: var(--neon-purple);
+            font-weight: bold;
+        }
+
+        /* Custom Scrollbar for the Grid */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-color); }
+        ::-webkit-scrollbar-thumb { background: var(--neon-purple); border-radius: 10px; }
+
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">NEONTUBE</div>
+    <div class="search-container">
+        <input type="text" class="search-bar" placeholder="Search the grid...">
+    </div>
+    <div style="color: var(--neon-pink)">Profile</div>
+</header>
+
+<div class="wrapper">
+    <nav>
+        <div class="nav-item active">🏠 Home</div>
+        <div class="nav-item">🔥 Trending</div>
+        <div class="nav-item">📺 Subscriptions</div>
+        <hr style="border: 0; border-top: 1px solid #333; margin: 15px 0;">
+        <div class="nav-item">📚 Library</div>
+        <div class="nav-item">🕒 History</div>
+    </nav>
+
+    <main class="home-feed">
+        <div class="video-card">
+            <div class="thumbnail"></div>
+            <div class="card-content">
+                <div class="card-title">Retrowave Essentials: 1 Hour of Pure Synth</div>
+                <div class="card-meta"><span>The Midnight Crew</span><br>450K views • 2 days ago</div>
+            </div>
+        </div>
+
+        <div class="video-card">
+            <div class="thumbnail" style="border-bottom: 2px solid var(--neon-pink)"></div>
+            <div class="card-content">
+                <div class="card-title">Coding in a Dark Room (Neon CSS Tutorial)</div>
+                <div class="card-meta"><span>DevVibe</span><br>12K views • 5 hours ago</div>
+            </div>
+        </div>
+
+        <div class="video-card">
+            <div class="thumbnail"></div>
+            <div class="card-content">
+                <div class="card-title">How Night City Was Built: Architecture Study</div>
+                <div class="card-meta"><span>CyberDocs</span><br>1.2M views • 1 year ago</div>
+            </div>
+        </div>
+
+        <div class="video-card">
+            <div class="thumbnail"></div>
+            <div class="card-content">
+                <div class="card-title">Top 10 Neon Keyboards for 2026</div>
+                <div class="card-meta"><span>TechGlow</span><br>89K views • 3 weeks ago</div>
+            </div>
+        </div>
+
+        <div class="video-card">
+            <div class="thumbnail"></div>
+            <div class="card-content">
+                <div class="card-title">Lo-Fi Glitch Hop for Late Night Sessions</div>
+                <div class="card-meta"><span>StaticBeats</span><br>300K views • 6 months ago</div>
+            </div>
+        </div>
+
+        <div class="video-card">
+            <div class="thumbnail"></div>
+            <div class="card-content">
+                <div class="card-title">Is Purple the Best Color? A Deep Dive</div>
+                <div class="card-meta"><span>ColorTheory</span><br>5K views • 1 day ago</div>
+            </div>
+        </div>
+    </main>
+    <form action="save_video.php" method="POST" style="background: var(--surface); padding: 40px; border: 1px solid var(--neon-pink);">
+    <h2 style="color: var(--neon-pink)">Inject New Content</h2>
+    <input type="text" name="title" placeholder="Video Title" required class="search-bar" style="width:100%; margin-bottom:10px;">
+    <input type="text" name="channel" placeholder="Channel Name" class="search-bar" style="width:100%; margin-bottom:10px;">
+    <input type="text" name="url" placeholder="Video URL (e.g. video.mp4)" class="search-bar" style="width:100%; margin-bottom:10px;">
+    <button type="submit" class="btn" style="width:100%">UPLOAD TO GRID</button>
+</form>
+</div>
+
+</body>
+</html>
