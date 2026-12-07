@@ -20,6 +20,11 @@ $result = $conn->query($sql);
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+<!-- Vercel Speed Insights -->
+<script>
+  window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/speed-insights/script.js"></script>
     <title>NeonTube - Live Grid</title>
     <style>
         /* ... (Insert CSS from the previous response here) ... */
