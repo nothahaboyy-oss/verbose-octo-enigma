@@ -1,0 +1,13 @@
+{
+  "name": "verbose-octo-enigma",
+  "version": "1.0.0",
+  "description": "Athena Coding Club website with Vercel Speed Insights",
+  "private": true,
+  "scripts": {
+    "build": "echo 'No build step required for static HTML'",
+    "lint": "echo 'No linter configured'"
+  },
+  "dependencies": {
+    "@vercel/speed-insights": "^2.1.1"
+  }
+}
